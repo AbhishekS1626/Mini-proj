@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Faculty Registration</title>
+  <style>
+body {
+  background-color: lightgrey;
+}
+h1 {
+  font-family: Arial, sans-serif;
+  color: red;
+}
+form {
+  background-color: white;
+  width: 300px;
+  padding: 20px;
+  margin: 100px auto;
+  border-radius: 10px;
+}
+input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+}
+#message {
+     color: red;
+}
+nav {
+  background-color: darkblue;
+  padding: 10px;
+  text-align: center;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 16px;
+  display: inline-block;
+}
+nav a.active {
+  background-color: red;
+  border-radius: 6px;
+}
+  </style>
+</head>
+<body>
+    <nav>
+    <a href="login.html">Login</a>
+    <a href="register.html" class="active">Register</a>
+   </nav>
+    <form id="form">
+    <h1>Faculty Registration</h1>
+    <label for="name">Name</label><br>
+<input type="text" id="name" placeholder="Enter your name" required><br>
+<label for="email">Email</label><br>
+<input type="email" id="email" placeholder="Enter your email" required><br>
+<label for="confirmEmail">Confirm Email</label><br>
+<input type="email" id="confirmEmail" placeholder="Enter your email again" required><br>
+<label for="phone">Phone number</label><br>
+<input type="tel" id="phone" placeholder="Enter your phone num" pattern="[0-9]{10}" required><br>
+<label for="password">Password (min length: 6)</label><br>
+<input type="password" id="password" placeholder="Create a password" minlength="6" required><br>
+<button id="register">Register</button>
+<p id="message"></p>
+</form>
+  <script>
+    const API = "https://script.google.com/macros/s/AKfycbwPHhjST0tne8Og_ExjYlmkH36wkRs0zGUxT2CB_4GtEWWgQyWBNEroZAJAvNksT-95/exec";
+
+const form = document.getElementById("form");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const nameText = document.getElementById("name").value;
+  const emailtxt = document.getElementById("email").value;
+  const confirmText = document.getElementById("confirmEmail").value;
+  const phnnum = document.getElementById("phone").value;
+  const pass = document.getElementById("password").value;
+
+  message.style.color = "red";
+  message.innerText = "";
+
+  if (emailtxt !== confirmText) {
+    message.innerText = "Emails do not match";
+    return;
+  }
+
+  message.style.color = "black";
+  message.innerText = "Registering...";
+
+  try {
+    const response = await fetch(API, {
+      method: "POST",
+      body: JSON.stringify({
+        name: nameText,
+        email: emailtxt,
+        phone: phnnum,
+        password: pass
+      })
+    });
+    const result = await response.json();
+
+    if (result.ok) {
+      message.style.color = "green";
+      form.reset();
+    } else {
+      message.style.color = "red";
+    }
+    message.innerText = result.message;
+  } catch (error) {
+    message.style.color = "red";
+    message.innerText = "Could not connect. Please try again.";
+  }
+});
+  </script>
+</body>
+</html>

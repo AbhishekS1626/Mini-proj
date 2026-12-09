@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HoD Dashboard</title>
+  <style>
+body {
+  background-color: lightgrey;
+  font-family: Arial, sans-serif;
+}
+h1 {
+  text-align: center;
+  color: red;
+}
+h3{
+  font-size:24px;
+}
+.card {
+  background-color: white;
+  max-width: 700px;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 10px;
+}
+.field {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  border: 1px solid grey;
+  padding: 8px;
+  text-align: left;
+}
+#message {
+  color: red;
+}
+.new {
+  background-color: red;
+  color: white;
+}
+.started {
+  background-color: yellow;
+  color: black;
+}
+.completed {
+  background-color: green;
+  color: white;
+}
+nav {
+  background-color: darkblue;
+  padding: 10px;
+  text-align: center;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 16px;
+  display: inline-block;
+}
+nav a.active {
+  background-color: red;
+  border-radius: 6px;
+}
+  </style>
+  <script>
+  const user = JSON.parse(sessionStorage.getItem("user"));
+  if (user === null || user.role !== "hod") {
+    window.location.replace("login.html");
+  }
+</script>
+</head>
+<body>
+  <nav>
+  <a href="hod.html" class="active">Assign Tasks</a>
+  <a href="login.html" id="logoutLink">Logout</a>
+</nav>
+  <h1>Assign Tasks</h1>
+  <p id="welcome" style="text-align:center;"></p>
+
+  <div class="card">
+    <h2>Create Task</h2>
+    <form id="taskForm">
+      <label for="title">Task title</label><br>
+      <input type="text" id="title" class="field" placeholder="Enter task title" required><br>
+
+      <label for="description">Description</label><br>
+      <textarea id="description" class="field" rows="3" placeholder="Enter task details"></textarea><br>
+
+      <label for="startDate">Start date</label><br>
+      <input type="date" id="startDate" class="field" required><br>
+
+      <label for="endDate">End date</label><br>
+      <input type="date" id="endDate" class="field" required><br>
+
+      <p>Assign to:</p>
+      <input type="checkbox" id="f1" value="abhi@gmail.com"> <label for="f1">Abhi</label><br>
+      <input type="checkbox" id="f2" value="appu@gmail.com"> <label for="f2">Appu</label><br>
+      <input type="checkbox" id="f3" value="chirag@gmail.com"> <label for="f3">Chirag</label><br><br>
+
+      <button id="createTask">Create Task</button>
+      <p id="message"></p>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Task Tracking</h2>
+    <table id="taskTable">
+  <tr>
+    <th>Task</th>
+    <th>Faculty</th>
+    <th>Start</th>
+    <th>End</th>
+    <th>Status</th>
+  </tr>
+  <tr>
+    <td>Sample task 1</td>
+    <td>Abhi</td>
+    <td>10-11-26</td>
+    <td>20-11-26</td>
+    <td class="started">In Progress</td>
+  </tr>
+  <tr>
+    <td>Sample task 3</td>
+    <td>Appu</td>
+    <td>15-11-26</td>
+    <td>30-11-26</td>
+    <td class="new">New</td>
+  </tr>
+  </table>
+  </div>
+  <div class="card">
+    <h3>Completed Tasks</h3>
+    <table id="CompletedTable">
+  <tr>
+    <td>Sample task 2</td>
+    <td>Chirag</td>
+    <td>5-11-26</td>
+    <td>10-11-26</td>
+    <td class="completed">Completed</td>
+  </tr>
+</table>
+  </div>
+  <script>
+  if (user !== null) {
+    document.getElementById("welcome").innerText = "Logged in as " + user.name;
+  }
+
+  const logoutLink = document.getElementById("logoutLink");
+
+  logoutLink.addEventListener("click", function(event) {
+    const sure = confirm("Are you sure you want to logout?");
+    if (sure === false) {
+      event.preventDefault();
+    } else {
+      sessionStorage.removeItem("user");
+    }
+  });
+  </script>
+</body>
+</html>

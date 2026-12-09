@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <style>
+body {
+  background-color: lightgrey;
+}
+h1 {
+  font-family: Arial, sans-serif;
+  color: red;
+}
+form {
+  background-color: white;
+  width: 300px;
+  padding: 20px;
+  margin: 100px auto 20px auto;
+  border-radius: 10px;
+}
+input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+}
+#message {
+  color: red;
+}
+nav {
+  background-color: darkblue;
+  padding: 10px;
+  text-align: center;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 16px;
+  display: inline-block;
+}
+nav a.active {
+  background-color: red;
+  border-radius: 6px;
+}
+  </style>
+</head>
+<body>
+     <nav>
+     <a href="login.html" class="active">Login</a>
+     <a href="register.html">Register</a>
+   </nav>
+  <form id="loginForm">
+    <h1>Login</h1>
+    <label for="email">Email</label><br>
+    <input type="email" id="email" placeholder="Enter your email" required><br>
+    <label for="password">Password</label><br>
+    <input type="password" id="password" placeholder="Enter your password" required><br>
+    <button id="login">Login</button>
+    <p id="message"></p>
+  </form>
+  <script>
+      const API = "https://script.google.com/macros/s/AKfycbwPHhjST0tne8Og_ExjYlmkH36wkRs0zGUxT2CB_4GtEWWgQyWBNEroZAJAvNksT-95/exec";
+
+const form = document.getElementById("loginForm");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const emailtxt = document.getElementById("email").value;
+  const pass = document.getElementById("password").value;
+
+  message.style.color = "black";
+  message.innerText = "Checking...";
+
+  try {
+    const response = await fetch(API, {
+      method: "POST",
+      body: JSON.stringify({
+        action: "login",
+        email: emailtxt,
+        password: pass
+      })
+    });
+    const result = await response.json();
+
+    if (result.ok) {
+      sessionStorage.setItem("user", JSON.stringify(result));
+      if (result.role === "hod") {
+        window.location.href = "hod.html";
+      } else {
+        window.location.href = "faculty.html";
+      }
+    } else {
+      message.style.color = "red";
+      message.innerText = result.message;
+    }
+  } catch (error) {
+    message.style.color = "red";
+    message.innerText = "Could not connect. Please try again.";
+  }
+});
+  </script>
+</body>
+</html>

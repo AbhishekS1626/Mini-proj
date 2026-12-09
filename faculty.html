@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Faculty Tasks</title>
+  <style>
+body {
+  background-color: lightgrey;
+  font-family: Arial, sans-serif;
+}
+h1 {
+  text-align: center;
+  color: red;
+}
+h3{
+  font-size: 24px;
+}
+.card {
+  background-color: white;
+  max-width: 700px;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 10px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  border: 1px solid grey;
+  padding: 8px;
+  text-align: left;
+}
+#message {
+  color: red;
+}
+.new {
+  background-color: red;
+  color: white;
+}
+.started {
+  background-color: yellow;
+  color: black;
+}
+.completed {
+  background-color: green;
+  color: white;
+}
+nav {
+  background-color: darkblue;
+  padding: 10px;
+  text-align: center;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 16px;
+  display: inline-block;
+}
+nav a.active {
+  background-color: red;
+  border-radius: 6px;
+}
+  </style>
+  <script>
+  const user = JSON.parse(sessionStorage.getItem("user"));
+  if (user === null || user.role !== "faculty") {
+    window.location.replace("login.html");
+  }
+</script>
+</head>
+<body>
+     <nav>
+     <a href="faculty.html" class="active">My Tasks</a>
+     <a href="login.html" id="logoutLink">Logout</a>
+   </nav>
+  <h1>My Tasks</h1>
+  <p id="welcome" style="text-align:center;"></p>
+
+  <div class="card">
+    <h2>Task Tracking</h2>
+    <table id="taskTable">
+      <tr>
+        <th>Task</th>
+        <th>Start</th>
+        <th>End</th>
+        <th>Status</th>
+      </tr>
+      <tr>
+        <td>Sample task 1</td>
+        <td>10-11-26</td>
+        <td>20-11-26</td>
+        <td class="started">
+          <select>
+            <option value="new">New</option>
+            <option value="started" selected>In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td>Sample task 2</td>
+        <td>15-11-26</td>
+        <td>30-11-26</td>
+        <td class="new">
+          <select>
+            <option value="new" selected>New</option>
+            <option value="started">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+        </td>
+      </tr>
+      </table>
+  </div>
+  <div class="card">
+    <h3>Task History</h3>
+    <table id="HistoryTable">
+      <tr>
+        <td>Sample task 3</td>
+        <td>05-11-26</td>
+        <td>10-11-26</td>
+        <td class="completed">
+          Completed
+        </td>
+      </tr>
+    </table>
+  </div>
+  <script>
+  if (user !== null) {
+    document.getElementById("welcome").innerText = "Logged in as " + user.name;
+  }
+
+  const logoutLink = document.getElementById("logoutLink");
+
+  logoutLink.addEventListener("click", function(event) {
+    const sure = confirm("Are you sure you want to logout?");
+    if (sure === false) {
+      event.preventDefault();
+    } else {
+      sessionStorage.removeItem("user");
+    }
+  });
+  </script>
+</body>
+</html>
